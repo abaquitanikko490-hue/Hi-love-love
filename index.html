@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy 1st Anniversary Love! ❤️</title>
+  <title>Happy Anniversary! ❤️</title>
   <style>
     * {
       box-sizing: border-box;
@@ -123,11 +123,50 @@
       letter-spacing: 0.5px;
     }
 
-    /* Letter surprise section */
-    .letter-section {
+    /* Photo & Video Galleries */
+    .section-title {
+      font-size: 1.5rem;
+      color: #881337;
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
       margin-bottom: 3.5rem;
     }
 
+    .polaroid {
+      background: #ffffff;
+      padding: 0.85rem 0.85rem 1.25rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(1deg);
+    }
+
+    .polaroid img,
+    .polaroid video {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      background: #0f172a;
+    }
+
+    .polaroid p {
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    /* Letter surprise section */
     .open-btn {
       background: #e11d48;
       color: #ffffff;
@@ -182,49 +221,6 @@
       color: #9f1239;
     }
 
-    /* Photo & Video Galleries */
-    .section-title {
-      font-size: 1.5rem;
-      color: #881337;
-      margin-bottom: 1.5rem;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3.5rem;
-    }
-
-    .polaroid {
-      background: #ffffff;
-      padding: 0.85rem 0.85rem 1.25rem;
-      border-radius: 8px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-      transition: transform 0.25s ease;
-    }
-
-    .polaroid:hover {
-      transform: translateY(-6px) rotate(1deg);
-    }
-
-    .polaroid img,
-    .polaroid video {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      border-radius: 4px;
-      display: block;
-      background: #0f172a;
-    }
-
-    .polaroid p {
-      margin-top: 0.8rem;
-      font-size: 0.95rem;
-      color: #475569;
-      font-weight: 500;
-    }
-
     /* Floating music button */
     .music-btn {
       position: fixed;
@@ -270,8 +266,9 @@
   <div class="hearts-container" id="hearts"></div>
 
   <main class="wrapper">
+    <!-- REPLACE THIS: Partner's Name -->
     <span class="badge">December 25, 2026</span>
-    <h1>Happy 1st Anniversary Love!</h1>
+    <h1>For [Partner's Name]</h1>
     <p class="subtitle">Thank you for every day, every laugh, and every memory with you.</p>
 
     <!-- Countdown / Anniversary Counter -->
@@ -295,29 +292,6 @@
           <span class="time-label">Seconds</span>
         </div>
       </div>
-    </section>
-
-    <!-- Secret Letter Button (First before photos & videos) -->
-    <section class="letter-section">
-      <button class="open-btn" id="openBtn">Open the Letter 💌</button>
-
-      <article class="letter-card" id="letterCard">
-        <!-- REPLACE THIS: Your message -->
-        <h2>Happy 1st Anniversary Love!</h2>
-        <p>
-          I can't believe how fast time flies when I'm with you.
-          Thank you for being my safe place on tiring days, for your patience, and for all the
-          little things you do to make me smile.
-        </p>
-        <p>
-          No matter what comes our way, I'll keep choosing you every single day. Here's to many
-          more anniversaries, road trips, and happy memories together.
-        </p>
-        <p class="signoff">
-          With all my love,<br />
-          [Your Name]
-        </p>
-      </article>
     </section>
 
     <!-- Photo Gallery (6 Photos) -->
@@ -375,6 +349,29 @@
       </div>
     </section>
 
+    <!-- Secret Letter Button -->
+    <section>
+      <button class="open-btn" id="openBtn">Open the Letter 💌</button>
+
+      <article class="letter-card" id="letterCard">
+        <!-- REPLACE THIS: Your message -->
+        <h2>My dearest [Partner's Name],</h2>
+        <p>
+          Happy Anniversary! I can't believe how fast time flies when I'm with you.
+          Thank you for being my safe place on tiring days, for your patience, and for all the
+          little things you do to make me smile.
+        </p>
+        <p>
+          No matter what comes our way, I'll keep choosing you every single day. Here's to many
+          more anniversaries, road trips, and happy memories together.
+        </p>
+        <p class="signoff">
+          With all my love,<br />
+          [Your Name]
+        </p>
+      </article>
+    </section>
+
     <footer>
       Made with love ❤️
     </footer>
@@ -396,7 +393,7 @@
       const titleEl = document.getElementById("counterTitle");
 
       if (diff <= 0) {
-        titleEl.textContent = "Happy 1st Anniversary Love! We've been celebrating for:";
+        titleEl.textContent = "Happy Anniversary! We've been celebrating for:";
         diff = Math.abs(diff);
       } else {
         titleEl.textContent = "Countdown to our Anniversary (Dec 25, 2026):";
