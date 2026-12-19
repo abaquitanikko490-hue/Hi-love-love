@@ -305,4 +305,181 @@
           <img src="photo4.jpg.jpeg" alt="Memory 4" />
           <p>One of my favorite days with you 🌸</p>
         </div>
-        <div class="
+        <div class="polaroid">
+          <img src="photo5.jpg.jpeg" alt="Memory 5" />
+          <p>Always laughing when we're together 😄</p>
+        </div>
+        <div class="polaroid">
+          <img src="photo6.jpg.jpeg" alt="Memory 6" />
+          <p>Forever grateful for you ❤️</p>
+        </div>
+      </section>
+
+      <!-- Video Gallery (3 Videos) -->
+      <h2 class="section-title">Special Video Moments</h2>
+      <section class="gallery">
+        <div class="polaroid">
+          <video controls playsinline>
+            <source src="video1.mp4.m4v" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <p>Video Memory 1 🎥</p>
+        </div>
+        <div class="polaroid">
+          <video controls playsinline>
+            <source src="video2.mp4.m4v" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <p>Video Memory 2 💖</p>
+        </div>
+        <div class="polaroid">
+          <video controls playsinline>
+            <source src="video3.mp4.m4v" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <p>Video Memory 3 ✨</p>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Made with love ❤️
+    </footer>
+  </main>
+
+  <!-- Hidden YouTube Player Container (David Pomeranz - On This Day) -->
+  <div id="ytPlayerWrap">
+    <div id="ytPlayer"></div>
+  </div>
+  <button class="music-btn" id="musicBtn">🎵 Play Music</button>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    const gateBox = document.getElementById("gateBox");
+    const enterBtn = document.getElementById("enterBtn");
+    const mainContent = document.getElementById("mainContent");
+
+    let player = null;
+    let isPlaying = false;
+    let playerReady = false;
+    let userPaused = false;
+
+    function safePlayMusic() {
+      if (!playerReady || !player || userPaused) return;
+      try {
+        if (typeof player.unMute === "function") player.unMute();
+        if (typeof player.playVideo === "function") player.playVideo();
+      } catch (err) {
+        console.warn("YT play failed:", err);
+      }
+    }
+
+    if (enterBtn && gateBox && mainContent) {
+      enterBtn.addEventListener("click", () => {
+        gateBox.style.display = "none";
+        mainContent.style.display = "block";
+        safePlayMusic();
+      });
+    }
+
+    // Open Letter Button
+    const openBtn = document.getElementById("openBtn");
+    const letterCard = document.getElementById("letterCard");
+
+    if (openBtn && letterCard) {
+      openBtn.addEventListener("click", () => {
+        const isHidden = letterCard.style.display !== "block";
+        letterCard.style.display = isHidden ? "block" : "none";
+        openBtn.textContent = isHidden ? "Close the Letter" : "Open the Letter 💌";
+      });
+    }
+
+    // Floating Hearts
+    const heartsContainer = document.getElementById("hearts");
+    function createHeart() {
+      if (!heartsContainer) return;
+      const heart = document.createElement("span");
+      heart.classList.add("heart");
+      heart.textContent = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 16 + 12) + "px";
+      heart.style.animationDuration = (Math.random() * 6 + 6) + "s";
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 12000);
+    }
+
+    setInterval(createHeart, 650);
+
+    // YouTube IFrame API Music Player with Autoplay + First-Tap Fallback
+    const musicBtn = document.getElementById("musicBtn");
+
+    window.onYouTubeIframeAPIReady = function () {
+      try {
+        player = new YT.Player("ytPlayer", {
+          height: "200",
+          width: "200",
+          videoId: "5ZD9_spFojY",
+          playerVars: {
+            autoplay: 1,
+            controls: 0,
+            loop: 1,
+            playlist: "5ZD9_spFojY",
+            playsinline: 1
+          },
+          events: {
+            onReady: (event) => {
+              playerReady = true;
+              try {
+                event.target.playVideo();
+              } catch (_) {}
+            },
+            onStateChange: (event) => {
+              if (event.data === YT.PlayerState.PLAYING) {
+                isPlaying = true;
+                if (musicBtn) musicBtn.textContent = "⏸ Pause Music";
+              } else if (
+                event.data === YT.PlayerState.PAUSED ||
+                event.data === YT.PlayerState.ENDED
+              ) {
+                isPlaying = false;
+                if (musicBtn) musicBtn.textContent = "🎵 Play Music";
+              }
+            }
+          }
+        });
+      } catch (err) {
+        console.warn("YT init failed:", err);
+      }
+    };
+
+    function unlockOnFirstInteraction() {
+      safePlayMusic();
+      document.removeEventListener("pointerdown", unlockOnFirstInteraction);
+      document.removeEventListener("keydown", unlockOnFirstInteraction);
+    }
+
+    document.addEventListener("pointerdown", unlockOnFirstInteraction, { once: true });
+    document.addEventListener("keydown", unlockOnFirstInteraction, { once: true });
+
+    if (musicBtn) {
+      musicBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!playerReady || !player) return;
+        try {
+          if (isPlaying) {
+            userPaused = true;
+            player.pauseVideo();
+          } else {
+            userPaused = false;
+            player.unMute();
+            player.playVideo();
+          }
+        } catch (err) {
+          console.warn("YT toggle failed:", err);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
