@@ -380,8 +380,8 @@
     </footer>
   </main>
 
-  <!-- Background Music (upload song.mp3 to the same folder as index.html on GitHub) -->
-  <audio id="bgMusic" loop>
+  <!-- Background Music: upload "On This Day" as song.mp3 in the root folder -->
+  <audio id="bgMusic" autoplay loop playsinline preload="auto">
     <source src="song.mp3" type="audio/mpeg" />
   </audio>
   <button class="music-btn" id="musicBtn">🎵 Play Music</button>
@@ -442,17 +442,47 @@
 
     setInterval(createHeart, 650);
 
-    // Background Music Controls
+    // Background Music Autoplay + Fallback on First Interaction
     const bgMusic = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
+    let userPaused = false;
 
-    musicBtn.addEventListener("click", () => {
+    function syncMusicButton() {
+      musicBtn.textContent = bgMusic.paused ? "🎵 Play Music" : "⏸ Pause Music";
+    }
+
+    async function attemptAutoplay() {
+      if (userPaused) return;
+      try {
+        await bgMusic.play();
+        syncMusicButton();
+      } catch (err) {
+        syncMusicButton();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", attemptAutoplay);
+
+    function unlockOnFirstInteraction() {
+      if (!userPaused && bgMusic.paused) {
+        bgMusic.play().then(syncMusicButton).catch(() => {});
+      }
+      document.removeEventListener("pointerdown", unlockOnFirstInteraction);
+      document.removeEventListener("keydown", unlockOnFirstInteraction);
+    }
+
+    document.addEventListener("pointerdown", unlockOnFirstInteraction, { once: true });
+    document.addEventListener("keydown", unlockOnFirstInteraction, { once: true });
+
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (bgMusic.paused) {
-        bgMusic.play();
-        musicBtn.textContent = "⏸ Pause Music";
+        userPaused = false;
+        bgMusic.play().then(syncMusicButton).catch(() => {});
       } else {
+        userPaused = true;
         bgMusic.pause();
-        musicBtn.textContent = "🎵 Play Music";
+        syncMusicButton();
       }
     });
   </script>
