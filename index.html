@@ -46,7 +46,7 @@
     .wrapper {
       position: relative;
       z-index: 1;
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 3rem 1.25rem 5.5rem;
       text-align: center;
@@ -123,7 +123,7 @@
       letter-spacing: 0.5px;
     }
 
-    /* Photo Gallery */
+    /* Photo & Video Galleries */
     .section-title {
       font-size: 1.5rem;
       color: #881337;
@@ -132,7 +132,7 @@
 
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1.5rem;
       margin-bottom: 3.5rem;
     }
@@ -149,12 +149,14 @@
       transform: translateY(-6px) rotate(1deg);
     }
 
-    .polaroid img {
+    .polaroid img,
+    .polaroid video {
       width: 100%;
       height: 240px;
       object-fit: cover;
       border-radius: 4px;
       display: block;
+      background: #0f172a;
     }
 
     .polaroid p {
@@ -292,21 +294,60 @@
       </div>
     </section>
 
-    <!-- Photo Gallery -->
+    <!-- Photo Gallery (6 Photos) -->
     <h2 class="section-title">Favorite Memories</h2>
     <section class="gallery">
-      <!-- REPLACE THIS: Upload photo1.jpg, photo2.jpg, photo3.jpg to the same folder on GitHub -->
+      <!-- REPLACE THIS: Upload photo1.jpg to photo6.jpg to the same folder on GitHub -->
       <div class="polaroid">
-        <img src="photo1.jpg" alt="Memory 1" />
-        <p>Our first date 💕</p>
+        <img src="photo1.jpg" alt="First meet up" />
+        <p>First meet up 💕</p>
       </div>
       <div class="polaroid">
-        <img src="photo2.jpg" alt="Memory 2" />
-        <p>My favorite smile of yours 😊</p>
+        <img src="photo2.jpg" alt="Second meet up" />
+        <p>Second meet up 😊</p>
       </div>
       <div class="polaroid">
-        <img src="photo3.jpg" alt="Memory 3" />
-        <p>To many more adventures ahead ✨</p>
+        <img src="photo3.jpg" alt="First date" />
+        <p>First date ✨</p>
+      </div>
+      <div class="polaroid">
+        <img src="photo4.jpg" alt="Memory 4" />
+        <p>One of my favorite days with you 🌸</p>
+      </div>
+      <div class="polaroid">
+        <img src="photo5.jpg" alt="Memory 5" />
+        <p>Always laughing when we're together 😄</p>
+      </div>
+      <div class="polaroid">
+        <img src="photo6.jpg" alt="Memory 6" />
+        <p>Forever grateful for you ❤️</p>
+      </div>
+    </section>
+
+    <!-- Video Gallery (3 Videos) -->
+    <h2 class="section-title">Special Video Moments</h2>
+    <section class="gallery">
+      <!-- REPLACE THIS: Upload video1.mp4, video2.mp4, video3.mp4 to the same folder on GitHub -->
+      <div class="polaroid">
+        <video controls playsinline>
+          <source src="video1.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <p>Video Memory 1 🎥</p>
+      </div>
+      <div class="polaroid">
+        <video controls playsinline>
+          <source src="video2.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <p>Video Memory 2 💖</p>
+      </div>
+      <div class="polaroid">
+        <video controls playsinline>
+          <source src="video3.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <p>Video Memory 3 ✨</p>
       </div>
     </section>
 
