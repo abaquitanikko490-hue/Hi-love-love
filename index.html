@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -48,7 +48,7 @@
       z-index: 1;
       max-width: 900px;
       margin: 0 auto;
-      padding: 3rem 1.25rem 4rem;
+      padding: 3rem 1.25rem 5.5rem;
       text-align: center;
     }
 
@@ -219,6 +219,29 @@
       color: #9f1239;
     }
 
+    /* Floating music button */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      background: #e11d48;
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-btn:hover {
+      background: #be123c;
+      transform: scale(1.05);
+    }
+
     footer {
       margin-top: 4rem;
       font-size: 0.85rem;
@@ -241,82 +264,88 @@
   <div class="hearts-container" id="hearts"></div>
 
   <main class="wrapper">
-    <!-- PALITAN ITO: Pangalan -->
+    <!-- REPLACE THIS: Partner's Name -->
     <span class="badge">December 25, 2026</span>
-    <h1>Para Kay [Pangalan Niya]</h1>
-    <p class="subtitle">Salamat sa bawat araw, tawa, at alaalang kasama ka.</p>
+    <h1>For [Partner's Name]</h1>
+    <p class="subtitle">Thank you for every day, every laugh, and every memory with you.</p>
 
     <!-- Countdown / Anniversary Counter -->
     <section class="counter-box">
-      <p class="counter-title" id="counterTitle">Countdown papunta sa Anniversary natin (Dec 25, 2026):</p>
+      <p class="counter-title" id="counterTitle">Countdown to our Anniversary (Dec 25, 2026):</p>
       <div class="timer-grid">
         <div class="time-card">
           <span class="time-num" id="days">0</span>
-          <span class="time-label">Araw</span>
+          <span class="time-label">Days</span>
         </div>
         <div class="time-card">
           <span class="time-num" id="hours">0</span>
-          <span class="time-label">Oras</span>
+          <span class="time-label">Hours</span>
         </div>
         <div class="time-card">
           <span class="time-num" id="minutes">0</span>
-          <span class="time-label">Minuto</span>
+          <span class="time-label">Minutes</span>
         </div>
         <div class="time-card">
           <span class="time-num" id="seconds">0</span>
-          <span class="time-label">Segundo</span>
+          <span class="time-label">Seconds</span>
         </div>
       </div>
     </section>
 
     <!-- Photo Gallery -->
-    <h2 class="section-title">Mga Paboritong Alaala</h2>
+    <h2 class="section-title">Favorite Memories</h2>
     <section class="gallery">
-      <!-- PALITAN ITO: I-upload ang photo1.jpg, photo2.jpg, photo3.jpg sa parehong folder sa GitHub -->
+      <!-- REPLACE THIS: Upload photo1.jpg, photo2.jpg, photo3.jpg to the same folder on GitHub -->
       <div class="polaroid">
-        <img src="photo1.jpg" alt="Alaala 1" />
-        <p>Unang date natin 💕</p>
+        <img src="photo1.jpg" alt="Memory 1" />
+        <p>Our first date 💕</p>
       </div>
       <div class="polaroid">
-        <img src="photo2.jpg" alt="Alaala 2" />
-        <p>Paborito kong ngiti mo 😊</p>
+        <img src="photo2.jpg" alt="Memory 2" />
+        <p>My favorite smile of yours 😊</p>
       </div>
       <div class="polaroid">
-        <img src="photo3.jpg" alt="Alaala 3" />
-        <p>Marami pang adventures na parating ✨</p>
+        <img src="photo3.jpg" alt="Memory 3" />
+        <p>To many more adventures ahead ✨</p>
       </div>
     </section>
 
     <!-- Secret Letter Button -->
     <section>
-      <button class="open-btn" id="openBtn">Buksan ang Liham 💌</button>
+      <button class="open-btn" id="openBtn">Open the Letter 💌</button>
 
       <article class="letter-card" id="letterCard">
-        <!-- PALITAN ITO: Mensahe mo -->
-        <h2>Mahal kong [Pangalan Niya],</h2>
+        <!-- REPLACE THIS: Your message -->
+        <h2>My dearest [Partner's Name],</h2>
         <p>
-          Happy Anniversary! Hindi ko akalain na ganito kabilis ang panahon kapag ikaw ang kasama.
-          Salamat sa pagiging pahinga ko sa mga nakakapagod na araw, sa pasensya mo, at sa lahat ng maliliit
-          na bagay na ginagawa mo para mapasaya ako.
+          Happy Anniversary! I can't believe how fast time flies when I'm with you.
+          Thank you for being my safe place on tiring days, for your patience, and for all the
+          little things you do to make me smile.
         </p>
         <p>
-          Kahit ano pang pagsubok ang dumating, pipiliin pa rin kita araw-araw. Sana marami pa tayong
-          anniversary, road trips, at masayang alaala na pagsasamahan.
+          No matter what comes our way, I'll keep choosing you every single day. Here's to many
+          more anniversaries, road trips, and happy memories together.
         </p>
         <p class="signoff">
-          Mahal na mahal kita,<br />
-          [Pangalan Mo]
+          With all my love,<br />
+          [Your Name]
         </p>
       </article>
     </section>
 
     <footer>
-      Ginawa nang may pagmamahal ❤️
+      Made with love ❤️
     </footer>
   </main>
 
+  <!-- Background Music (upload song.mp3 to the same folder as index.html on GitHub) -->
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+  <button class="music-btn" id="musicBtn">🎵 Play Music</button>
+
   <script>
-    // Naka-set sa December 25, 2026 (Philippine Standard Time)
+    // Set to December 25, 2026 (Philippine Standard Time)
     const targetDate = new Date("2026-12-25T00:00:00+08:00").getTime();
 
     function updateCounter() {
@@ -325,10 +354,10 @@
       const titleEl = document.getElementById("counterTitle");
 
       if (diff <= 0) {
-        titleEl.textContent = "Happy Anniversary! Magkasama na tayo sa loob ng:";
+        titleEl.textContent = "Happy Anniversary! We've been celebrating for:";
         diff = Math.abs(diff);
       } else {
-        titleEl.textContent = "Countdown papunta sa Anniversary natin (Dec 25, 2026):";
+        titleEl.textContent = "Countdown to our Anniversary (Dec 25, 2026):";
       }
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -352,7 +381,7 @@
     openBtn.addEventListener("click", () => {
       const isHidden = letterCard.style.display !== "block";
       letterCard.style.display = isHidden ? "block" : "none";
-      openBtn.textContent = isHidden ? "Isara ang Liham" : "Buksan ang Liham 💌";
+      openBtn.textContent = isHidden ? "Close the Letter" : "Open the Letter 💌";
     });
 
     // Floating Hearts
@@ -370,6 +399,20 @@
     }
 
     setInterval(createHeart, 650);
+
+    // Background Music Controls
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    musicBtn.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicBtn.textContent = "⏸ Pause Music";
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = "🎵 Play Music";
+      }
+    });
   </script>
 </body>
 </html>
