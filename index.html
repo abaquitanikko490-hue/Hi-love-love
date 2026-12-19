@@ -392,4 +392,69 @@
 
     function updateCounter() {
       const now = new Date().getTime();
-      
+      let diff = targetDate - now;
+      const titleEl = document.getElementById("counterTitle");
+
+      if (diff <= 0) {
+        titleEl.textContent = "Happy 1st Anniversary Love! We've been celebrating for:";
+        diff = Math.abs(diff);
+      } else {
+        titleEl.textContent = "Countdown to our Anniversary (Dec 25, 2026):";
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // Open Letter Button
+    const openBtn = document.getElementById("openBtn");
+    const letterCard = document.getElementById("letterCard");
+
+    openBtn.addEventListener("click", () => {
+      const isHidden = letterCard.style.display !== "block";
+      letterCard.style.display = isHidden ? "block" : "none";
+      openBtn.textContent = isHidden ? "Close the Letter" : "Open the Letter 💌";
+    });
+
+    // Floating Hearts
+    const heartsContainer = document.getElementById("hearts");
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.classList.add("heart");
+      heart.textContent = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 16 + 12) + "px";
+      heart.style.animationDuration = (Math.random() * 6 + 6) + "s";
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 12000);
+    }
+
+    setInterval(createHeart, 650);
+
+    // Background Music Controls
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    musicBtn.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicBtn.textContent = "⏸ Pause Music";
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = "🎵 Play Music";
+      }
+    });
+  </script>
+</body>
+</html>
