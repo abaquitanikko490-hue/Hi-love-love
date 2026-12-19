@@ -123,6 +123,17 @@
       letter-spacing: 0.5px;
     }
 
+    #enterBtnWrap {
+      display: none;
+      margin-top: 0.5rem;
+      animation: fadeIn 0.6s ease;
+    }
+
+    #mainContent {
+      display: none;
+      animation: fadeIn 0.7s ease;
+    }
+
     /* Letter surprise section */
     .letter-section {
       margin-bottom: 3.5rem;
@@ -284,10 +295,10 @@
     <h1>Happy 1st Anniversary Love!</h1>
     <p class="subtitle">Thank you for every day, every laugh, and every memory with you.</p>
 
-    <!-- Countdown / Anniversary Counter -->
-    <section class="counter-box">
+    <!-- Countdown / Anniversary Gate -->
+    <section class="counter-box" id="counterBox">
       <p class="counter-title" id="counterTitle">Countdown to our Anniversary (Dec 25, 2026):</p>
-      <div class="timer-grid">
+      <div class="timer-grid" id="timerGrid">
         <div class="time-card">
           <span class="time-num" id="days">0</span>
           <span class="time-label">Days</span>
@@ -305,85 +316,88 @@
           <span class="time-label">Seconds</span>
         </div>
       </div>
-    </section>
-
-    <!-- Secret Letter Button (First before photos & videos) -->
-    <section class="letter-section">
-      <button class="open-btn" id="openBtn">Open the Letter 💌</button>
-
-      <article class="letter-card" id="letterCard">
-        <!-- REPLACE THIS: Your message -->
-        <h2>Happy 1st Anniversary Love!</h2>
-        <p>
-          Happy Anniversary love love! uhm hehehe una sa lahat nagpapasalamat ako kay Lord na binigyan nya ako ng isang dragon, ay HAHAHAHAHAHA biro lng love, nagpapasalamat ako kay Lord na binigay ka nya saken at tenkyu sa pag stay sakin love kahit na sobrang kulit at gulo ko hehehe. Tenkyu love kasi lagi
-ka nanjan kapag kailangan kita at tinutulungan moko lagi sa mga actvity ko at assignment tenkyu sa lahat baby. Hindi ko namalayan baby na kung gaano kabilis lumipas ang isang 
-          taon mula noong magsimula tayo. Sa bawat tawa, bawat kwentuhan, at away baby kahit sa mga araw na pagod tayo pareho ikaw pa rin ang favorite kong pahinga at pupuntahan.
-Salamat sa pasensya mo, sa pag-aalaga, at sa mga maliliit na bagay na ginagawa mo para maramdaman kong mahalaga ako. Kahit anong mangyari sa mga susunod na buwan at taon ikaw lng 
-ang pipiliin ko baby. Ang hiling ko lng satin dalawa baby ay magandang kalusugan at patnubayan pa ni Lord ang ating relationship. hapi hapi anniversary baby muahhh and iloveyou so much baby muahh super pretty and sexy!
-Sana magustuhan mo itong entry ko heheheh.
-        
-        </p>
-        <p class="signoff">
-          Your Enemy,<br />
-          Hubby hehehe
-        </p>
-      </article>
-    </section>
-
-    <!-- Photo Gallery (6 Photos) -->
-    <h2 class="section-title">Favorite Memories</h2>
-    <section class="gallery">
-      <div class="polaroid">
-        <img src="photo1.jpg.jpeg" alt="First meet up" />
-        <p>First meet up 💕</p>
-      </div>
-      <div class="polaroid">
-        <img src="photo2.jpg.jpeg" alt="Second meet up" />
-        <p>Second meet up 😊</p>
-      </div>
-      <div class="polaroid">
-        <img src="photo3.jpg.jpeg" alt="First date" />
-        <p>First date ✨</p>
-      </div>
-      <div class="polaroid">
-        <img src="photo4.jpg.jpeg" alt="Memory 4" />
-        <p>One of my favorite days with you 🌸</p>
-      </div>
-      <div class="polaroid">
-        <img src="photo5.jpg.jpeg" alt="Memory 5" />
-        <p>Always laughing when we're together 😄</p>
-      </div>
-      <div class="polaroid">
-        <img src="photo6.jpg.jpeg" alt="Memory 6" />
-        <p>Forever grateful for you ❤️</p>
+      <div id="enterBtnWrap">
+        <button class="open-btn" id="enterBtn">Open Our Anniversary Surprise ❤️</button>
       </div>
     </section>
 
-    <!-- Video Gallery (3 Videos) -->
-    <h2 class="section-title">Special Video Moments</h2>
-    <section class="gallery">
-      <div class="polaroid">
-        <video controls playsinline>
-          <source src="video1.mp4.m4v" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <p>Video Memory 1 🎥</p>
-      </div>
-      <div class="polaroid">
-        <video controls playsinline>
-          <source src="video2.mp4.m4v" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <p>Video Memory 2 💖</p>
-      </div>
-      <div class="polaroid">
-        <video controls playsinline>
-          <source src="video3.mp4.m4v" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <p>Video Memory 3 ✨</p>
-      </div>
-    </section>
+    <div id="mainContent">
+      <!-- Secret Letter Button (First before photos & videos) -->
+      <section class="letter-section">
+        <button class="open-btn" id="openBtn">Open the Letter 💌</button>
+
+        <article class="letter-card" id="letterCard">
+          <h2>Happy 1st Anniversary Love!</h2>
+          <p>
+            Happy Anniversary love love! uhm hehehe una sa lahat nagpapasalamat ako kay Lord na binigyan nya ako ng isang dragon, ay HAHAHAHAHAHA biro lng love, nagpapasalamat ako kay Lord na binigay ka nya saken at tenkyu sa pag stay sakin love kahit na sobrang kulit at gulo ko hehehe. Tenkyu love kasi lagi
+            ka nanjan kapag kailangan kita at tinutulungan moko lagi sa mga actvity ko at assignment tenkyu sa lahat baby. Hindi ko namalayan baby na kung gaano kabilis lumipas ang isang
+            taon mula noong magsimula tayo. Sa bawat tawa, bawat kwentuhan, at away baby kahit sa mga araw na pagod tayo pareho ikaw pa rin ang favorite kong pahinga at pupuntahan.
+            Salamat sa pasensya mo, sa pag-aalaga, at sa mga maliliit na bagay na ginagawa mo para maramdaman kong mahalaga ako. Kahit anong mangyari sa mga susunod na buwan at taon ikaw lng
+            ang pipiliin ko baby. Ang hiling ko lng satin dalawa baby ay magandang kalusugan at patnubayan pa ni Lord ang ating relationship. hapi hapi anniversary baby muahhh and iloveyou so much baby muahh super pretty and sexy!
+            Sana magustuhan mo itong entry ko heheheh.
+          </p>
+          <p class="signoff">
+            Your Enemy,<br />
+            Hubby hehehe
+          </p>
+        </article>
+      </section>
+
+      <!-- Photo Gallery (6 Photos) -->
+      <h2 class="section-title">Favorite Memories</h2>
+      <section class="gallery">
+        <div class="polaroid">
+          <img src="photo1.jpg.jpeg" alt="First meet up" />
+          <p>First meet up 💕</p>
+        </div>
+        <div class="polaroid">
+          <img src="photo2.jpg.jpeg" alt="Second meet up" />
+          <p>Second meet up 😊</p>
+        </div>
+        <div class="polaroid">
+          <img src="photo3.jpg.jpeg" alt="First date" />
+          <p>First date ✨</p>
+        </div>
+        <div class="polaroid">
+          <img src="photo4.jpg.jpeg" alt="Memory 4" />
+          <p>One of my favorite days with you 🌸</p>
+        </div>
+        <div class="polaroid">
+          <img src="photo5.jpg.jpeg" alt="Memory 5" />
+          <p>Always laughing when we're together 😄</p>
+        </div>
+        <div class="polaroid">
+          <img src="photo6.jpg.jpeg" alt="Memory 6" />
+          <p>Forever grateful for you ❤️</p>
+        </div>
+      </section>
+
+      <!-- Video Gallery (3 Videos) -->
+      <h2 class="section-title">Special Video Moments</h2>
+      <section class="gallery">
+        <div class="polaroid">
+          <video controls playsinline>
+            <source src="video1.mp4.m4v" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <p>Video Memory 1 🎥</p>
+        </div>
+        <div class="polaroid">
+          <video controls playsinline>
+            <source src="video2.mp4.m4v" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <p>Video Memory 2 💖</p>
+        </div>
+        <div class="polaroid">
+          <video controls playsinline>
+            <source src="video3.mp4.m4v" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <p>Video Memory 3 ✨</p>
+        </div>
+      </section>
+    </div>
 
     <footer>
       Made with love ❤️
@@ -401,16 +415,25 @@ Sana magustuhan mo itong entry ko heheheh.
     // Set to December 25, 2026 (Philippine Standard Time)
     const targetDate = new Date("2026-12-25T00:00:00+08:00").getTime();
 
+    const counterBox = document.getElementById("counterBox");
+    const counterTitle = document.getElementById("counterTitle");
+    const timerGrid = document.getElementById("timerGrid");
+    const enterBtnWrap = document.getElementById("enterBtnWrap");
+    const enterBtn = document.getElementById("enterBtn");
+    const mainContent = document.getElementById("mainContent");
+
+    let timerInterval;
+
     function updateCounter() {
       const now = new Date().getTime();
-      let diff = targetDate - now;
-      const titleEl = document.getElementById("counterTitle");
+      const diff = targetDate - now;
 
       if (diff <= 0) {
-        titleEl.textContent = "Happy 1st Anniversary Love! We've been celebrating for:";
-        diff = Math.abs(diff);
-      } else {
-        titleEl.textContent = "Countdown to our Anniversary (Dec 25, 2026):";
+        counterTitle.textContent = "It's finally our 1st Anniversary! Ready for your surprise? ❤️";
+        timerGrid.style.display = "none";
+        enterBtnWrap.style.display = "block";
+        clearInterval(timerInterval);
+        return;
       }
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -425,7 +448,16 @@ Sana magustuhan mo itong entry ko heheheh.
     }
 
     updateCounter();
-    setInterval(updateCounter, 1000);
+    timerInterval = setInterval(updateCounter, 1000);
+
+    enterBtn.addEventListener("click", () => {
+      counterBox.style.display = "none";
+      mainContent.style.display = "block";
+      if (playerReady && !isPlaying && !userPaused && player) {
+        player.unMute();
+        player.playVideo();
+      }
+    });
 
     // Open Letter Button
     const openBtn = document.getElementById("openBtn");
@@ -495,6 +527,7 @@ Sana magustuhan mo itong entry ko heheheh.
 
     function unlockOnFirstInteraction() {
       if (playerReady && !isPlaying && !userPaused && player) {
+        player.unMute();
         player.playVideo();
       }
       document.removeEventListener("pointerdown", unlockOnFirstInteraction);
@@ -512,6 +545,7 @@ Sana magustuhan mo itong entry ko heheheh.
         player.pauseVideo();
       } else {
         userPaused = false;
+        player.unMute();
         player.playVideo();
       }
     });
