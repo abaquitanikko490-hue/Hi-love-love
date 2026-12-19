@@ -77,56 +77,22 @@
       margin-bottom: 2.5rem;
     }
 
-    /* Counter */
-    .counter-box {
-      background: rgba(255, 255, 255, 0.85);
+    /* Welcome Gate */
+    .gate-box {
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(8px);
       border-radius: 20px;
-      padding: 1.75rem 1.25rem;
+      padding: 2.25rem 1.5rem;
       box-shadow: 0 12px 30px rgba(225, 29, 72, 0.08);
       margin-bottom: 3rem;
       border: 1px solid #fecdd3;
     }
 
-    .counter-title {
-      font-size: 0.95rem;
+    .gate-text {
+      font-size: 1rem;
       color: #64748b;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
       font-weight: 500;
-    }
-
-    .timer-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      max-width: 560px;
-      margin: 0 auto;
-    }
-
-    .time-card {
-      background: #fff1f2;
-      padding: 0.9rem 0.5rem;
-      border-radius: 14px;
-    }
-
-    .time-num {
-      display: block;
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: #be123c;
-    }
-
-    .time-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      color: #9f1239;
-      letter-spacing: 0.5px;
-    }
-
-    #enterBtnWrap {
-      display: none;
-      margin-top: 0.5rem;
-      animation: fadeIn 0.6s ease;
     }
 
     #mainContent {
@@ -277,9 +243,6 @@
     }
 
     @media (max-width: 520px) {
-      .timer-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
       .letter-card {
         padding: 1.75rem 1.25rem;
       }
@@ -295,30 +258,10 @@
     <h1>Happy 1st Anniversary Love!</h1>
     <p class="subtitle">Thank you for every day, every laugh, and every memory with you.</p>
 
-    <!-- Countdown / Anniversary Gate -->
-    <section class="counter-box" id="counterBox">
-      <p class="counter-title" id="counterTitle">Countdown to our Anniversary (Dec 25, 2026):</p>
-      <div class="timer-grid" id="timerGrid">
-        <div class="time-card">
-          <span class="time-num" id="days">0</span>
-          <span class="time-label">Days</span>
-        </div>
-        <div class="time-card">
-          <span class="time-num" id="hours">0</span>
-          <span class="time-label">Hours</span>
-        </div>
-        <div class="time-card">
-          <span class="time-num" id="minutes">0</span>
-          <span class="time-label">Minutes</span>
-        </div>
-        <div class="time-card">
-          <span class="time-num" id="seconds">0</span>
-          <span class="time-label">Seconds</span>
-        </div>
-      </div>
-      <div id="enterBtnWrap">
-        <button class="open-btn" id="enterBtn">Open Our Anniversary Surprise ❤️</button>
-      </div>
+    <!-- Enter Page Gate (No Countdown) -->
+    <section class="gate-box" id="gateBox">
+      <p class="gate-text">Ready para buksan ang 1st anniversary surprise natin?</p>
+      <button class="open-btn" id="enterBtn">Open Our Anniversary Surprise ❤️</button>
     </section>
 
     <div id="mainContent">
@@ -362,193 +305,4 @@
           <img src="photo4.jpg.jpeg" alt="Memory 4" />
           <p>One of my favorite days with you 🌸</p>
         </div>
-        <div class="polaroid">
-          <img src="photo5.jpg.jpeg" alt="Memory 5" />
-          <p>Always laughing when we're together 😄</p>
-        </div>
-        <div class="polaroid">
-          <img src="photo6.jpg.jpeg" alt="Memory 6" />
-          <p>Forever grateful for you ❤️</p>
-        </div>
-      </section>
-
-      <!-- Video Gallery (3 Videos) -->
-      <h2 class="section-title">Special Video Moments</h2>
-      <section class="gallery">
-        <div class="polaroid">
-          <video controls playsinline>
-            <source src="video1.mp4.m4v" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          <p>Video Memory 1 🎥</p>
-        </div>
-        <div class="polaroid">
-          <video controls playsinline>
-            <source src="video2.mp4.m4v" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          <p>Video Memory 2 💖</p>
-        </div>
-        <div class="polaroid">
-          <video controls playsinline>
-            <source src="video3.mp4.m4v" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          <p>Video Memory 3 ✨</p>
-        </div>
-      </section>
-    </div>
-
-    <footer>
-      Made with love ❤️
-    </footer>
-  </main>
-
-  <!-- Hidden YouTube Player Container (David Pomeranz - On This Day) -->
-  <div id="ytPlayerWrap">
-    <div id="ytPlayer"></div>
-  </div>
-  <button class="music-btn" id="musicBtn">🎵 Play Music</button>
-
-  <script src="https://www.youtube.com/iframe_api"></script>
-  <script>
-    // Set to December 25, 2026 (Philippine Standard Time)
-    const targetDate = new Date("2026-12-25T00:00:00+08:00").getTime();
-
-    const counterBox = document.getElementById("counterBox");
-    const counterTitle = document.getElementById("counterTitle");
-    const timerGrid = document.getElementById("timerGrid");
-    const enterBtnWrap = document.getElementById("enterBtnWrap");
-    const enterBtn = document.getElementById("enterBtn");
-    const mainContent = document.getElementById("mainContent");
-
-    let timerInterval;
-
-    function updateCounter() {
-      const now = new Date().getTime();
-      const diff = targetDate - now;
-
-      if (diff <= 0) {
-        counterTitle.textContent = "It's finally our 1st Anniversary! Ready for your surprise? ❤️";
-        timerGrid.style.display = "none";
-        enterBtnWrap.style.display = "block";
-        clearInterval(timerInterval);
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("days").textContent = days;
-      document.getElementById("hours").textContent = hours;
-      document.getElementById("minutes").textContent = minutes;
-      document.getElementById("seconds").textContent = seconds;
-    }
-
-    updateCounter();
-    timerInterval = setInterval(updateCounter, 1000);
-
-    enterBtn.addEventListener("click", () => {
-      counterBox.style.display = "none";
-      mainContent.style.display = "block";
-      if (playerReady && !isPlaying && !userPaused && player) {
-        player.unMute();
-        player.playVideo();
-      }
-    });
-
-    // Open Letter Button
-    const openBtn = document.getElementById("openBtn");
-    const letterCard = document.getElementById("letterCard");
-
-    openBtn.addEventListener("click", () => {
-      const isHidden = letterCard.style.display !== "block";
-      letterCard.style.display = isHidden ? "block" : "none";
-      openBtn.textContent = isHidden ? "Close the Letter" : "Open the Letter 💌";
-    });
-
-    // Floating Hearts
-    const heartsContainer = document.getElementById("hearts");
-    function createHeart() {
-      const heart = document.createElement("span");
-      heart.classList.add("heart");
-      heart.textContent = "❤";
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = (Math.random() * 16 + 12) + "px";
-      heart.style.animationDuration = (Math.random() * 6 + 6) + "s";
-      heartsContainer.appendChild(heart);
-
-      setTimeout(() => heart.remove(), 12000);
-    }
-
-    setInterval(createHeart, 650);
-
-    // YouTube IFrame API Music Player with Autoplay + First-Tap Fallback
-    const musicBtn = document.getElementById("musicBtn");
-    let player;
-    let isPlaying = false;
-    let playerReady = false;
-    let userPaused = false;
-
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player("ytPlayer", {
-        height: "200",
-        width: "200",
-        videoId: "5ZD9_spFojY",
-        playerVars: {
-          autoplay: 1,
-          controls: 0,
-          loop: 1,
-          playlist: "5ZD9_spFojY",
-          playsinline: 1
-        },
-        events: {
-          onReady: (event) => {
-            playerReady = true;
-            event.target.playVideo();
-          },
-          onStateChange: (event) => {
-            if (event.data === YT.PlayerState.PLAYING) {
-              isPlaying = true;
-              musicBtn.textContent = "⏸ Pause Music";
-            } else if (
-              event.data === YT.PlayerState.PAUSED ||
-              event.data === YT.PlayerState.ENDED
-            ) {
-              isPlaying = false;
-              musicBtn.textContent = "🎵 Play Music";
-            }
-          }
-        }
-      });
-    }
-
-    function unlockOnFirstInteraction() {
-      if (playerReady && !isPlaying && !userPaused && player) {
-        player.unMute();
-        player.playVideo();
-      }
-      document.removeEventListener("pointerdown", unlockOnFirstInteraction);
-      document.removeEventListener("keydown", unlockOnFirstInteraction);
-    }
-
-    document.addEventListener("pointerdown", unlockOnFirstInteraction, { once: true });
-    document.addEventListener("keydown", unlockOnFirstInteraction, { once: true });
-
-    musicBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (!playerReady || !player) return;
-      if (isPlaying) {
-        userPaused = true;
-        player.pauseVideo();
-      } else {
-        userPaused = false;
-        player.unMute();
-        player.playVideo();
-      }
-    });
-  </script>
-</body>
-</html>
+        <div class="
