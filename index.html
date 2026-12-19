@@ -225,6 +225,18 @@
       font-weight: 500;
     }
 
+    /* Hidden YouTube Player */
+    #ytPlayerWrap {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      bottom: 0;
+      left: 0;
+    }
+
     /* Floating music button */
     .music-btn {
       position: fixed;
@@ -380,12 +392,13 @@
     </footer>
   </main>
 
-  <!-- Background Music: upload "On This Day" as song.mp3 in the root folder -->
-  <audio id="bgMusic" autoplay loop playsinline preload="auto">
-    <source src="song.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- Hidden YouTube Player Container (David Pomeranz - On This Day) -->
+  <div id="ytPlayerWrap">
+    <div id="ytPlayer"></div>
+  </div>
   <button class="music-btn" id="musicBtn">🎵 Play Music</button>
 
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     // Set to December 25, 2026 (Philippine Standard Time)
     const targetDate = new Date("2026-12-25T00:00:00+08:00").getTime();
@@ -442,47 +455,50 @@
 
     setInterval(createHeart, 650);
 
-    // Background Music Autoplay + Fallback on First Interaction
-    const bgMusic = document.getElementById("bgMusic");
+    // Hidden YouTube IFrame API Music Player
     const musicBtn = document.getElementById("musicBtn");
-    let userPaused = false;
+    let player;
+    let isPlaying = false;
+    let playerReady = false;
 
-    function syncMusicButton() {
-      musicBtn.textContent = bgMusic.paused ? "🎵 Play Music" : "⏸ Pause Music";
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player("ytPlayer", {
+        height: "1",
+        width: "1",
+        videoId: "5ZD9_spFojY",
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: "5ZD9_spFojY",
+          playsinline: 1
+        },
+        events: {
+          onReady: () => {
+            playerReady = true;
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              musicBtn.textContent = "⏸ Pause Music";
+            } else if (
+              event.data === YT.PlayerState.PAUSED ||
+              event.data === YT.PlayerState.ENDED
+            ) {
+              isPlaying = false;
+              musicBtn.textContent = "🎵 Play Music";
+            }
+          }
+        }
+      });
     }
 
-    async function attemptAutoplay() {
-      if (userPaused) return;
-      try {
-        await bgMusic.play();
-        syncMusicButton();
-      } catch (err) {
-        syncMusicButton();
-      }
-    }
-
-    window.addEventListener("DOMContentLoaded", attemptAutoplay);
-
-    function unlockOnFirstInteraction() {
-      if (!userPaused && bgMusic.paused) {
-        bgMusic.play().then(syncMusicButton).catch(() => {});
-      }
-      document.removeEventListener("pointerdown", unlockOnFirstInteraction);
-      document.removeEventListener("keydown", unlockOnFirstInteraction);
-    }
-
-    document.addEventListener("pointerdown", unlockOnFirstInteraction, { once: true });
-    document.addEventListener("keydown", unlockOnFirstInteraction, { once: true });
-
-    musicBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (bgMusic.paused) {
-        userPaused = false;
-        bgMusic.play().then(syncMusicButton).catch(() => {});
+    musicBtn.addEventListener("click", () => {
+      if (!playerReady || !player) return;
+      if (isPlaying) {
+        player.pauseVideo();
       } else {
-        userPaused = true;
-        bgMusic.pause();
-        syncMusicButton();
+        player.playVideo();
       }
     });
   </script>
