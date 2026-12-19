@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Anniversary! ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #fff1f2 0%, #ffe4e6 50%, #fdf2f8 100%);
+      color: #334155;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* Floating hearts background */
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      color: #fb7185;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.5; }
+      100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+
+    /* Main layout */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #e11d48;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #881337;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #9f1239;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Counter */
+    .counter-box {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 1.75rem 1.25rem;
+      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.08);
+      margin-bottom: 3rem;
+      border: 1px solid #fecdd3;
+    }
+
+    .counter-title {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .time-card {
+      background: #fff1f2;
+      padding: 0.9rem 0.5rem;
+      border-radius: 14px;
+    }
+
+    .time-num {
+      display: block;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #be123c;
+    }
+
+    .time-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #9f1239;
+      letter-spacing: 0.5px;
+    }
+
+    /* Photo Gallery */
+    .section-title {
+      font-size: 1.5rem;
+      color: #881337;
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 0.85rem 0.85rem 1.25rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(1deg);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .polaroid p {
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    /* Letter surprise section */
+    .open-btn {
+      background: #e11d48;
+      color: #ffffff;
+      border: none;
+      padding: 1rem 2.2rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.3);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .open-btn:hover {
+      background: #be123c;
+      transform: scale(1.04);
+    }
+
+    .letter-card {
+      display: none;
+      max-width: 680px;
+      margin: 2rem auto 0;
+      background: #ffffff;
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      text-align: left;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+      border-top: 6px solid #e11d48;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-card h2 {
+      color: #881337;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .letter-card p {
+      margin-bottom: 1.1rem;
+      color: #334155;
+      font-size: 1.05rem;
+    }
+
+    .signoff {
+      margin-top: 1.5rem;
+      font-weight: 700;
+      color: #9f1239;
+    }
+
+    footer {
+      margin-top: 4rem;
+      font-size: 0.85rem;
+      color: #9f1239;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 520px) {
+      .timer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .letter-card {
+        padding: 1.75rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-container" id="hearts"></div>
+
+  <main class="wrapper">
+    <!-- PALITAN ITO: Pangalan -->
+    <span class="badge">December 25, 2026</span>
+    <h1>Para Kay [Pangalan Niya]</h1>
+    <p class="subtitle">Salamat sa bawat araw, tawa, at alaalang kasama ka.</p>
+
+    <!-- Countdown / Anniversary Counter -->
+    <section class="counter-box">
+      <p class="counter-title" id="counterTitle">Countdown papunta sa Anniversary natin (Dec 25, 2026):</p>
+      <div class="timer-grid">
+        <div class="time-card">
+          <span class="time-num" id="days">0</span>
+          <span class="time-label">Araw</span>
+        </div>
+        <div class="time-card">
+          <span class="time-num" id="hours">0</span>
+          <span class="time-label">Oras</span>
+        </div>
+        <div class="time-card">
+          <span class="time-num" id="minutes">0</span>
+          <span class="time-label">Minuto</span>
+        </div>
+        <div class="time-card">
+          <span class="time-num" id="seconds">0</span>
+          <span class="time-label">Segundo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <h2 class="section-title">Mga Paboritong Alaala</h2>
+    <section class="gallery">
+      <!-- PALITAN ITO: I-upload ang photo1.jpg, photo2.jpg, photo3.jpg sa parehong folder sa GitHub -->
+      <div class="polaroid">
+        <img src="photo1.jpg" alt="Alaala 1" />
+        <p>Unang date natin 💕</p>
+      </div>
+      <div class="polaroid">
+        <img src="photo2.jpg" alt="Alaala 2" />
+        <p>Paborito kong ngiti mo 😊</p>
+      </div>
+      <div class="polaroid">
+        <img src="photo3.jpg" alt="Alaala 3" />
+        <p>Marami pang adventures na parating ✨</p>
+      </div>
+    </section>
+
+    <!-- Secret Letter Button -->
+    <section>
+      <button class="open-btn" id="openBtn">Buksan ang Liham 💌</button>
+
+      <article class="letter-card" id="letterCard">
+        <!-- PALITAN ITO: Mensahe mo -->
+        <h2>Mahal kong [Pangalan Niya],</h2>
+        <p>
+          Happy Anniversary! Hindi ko akalain na ganito kabilis ang panahon kapag ikaw ang kasama.
+          Salamat sa pagiging pahinga ko sa mga nakakapagod na araw, sa pasensya mo, at sa lahat ng maliliit
+          na bagay na ginagawa mo para mapasaya ako.
+        </p>
+        <p>
+          Kahit ano pang pagsubok ang dumating, pipiliin pa rin kita araw-araw. Sana marami pa tayong
+          anniversary, road trips, at masayang alaala na pagsasamahan.
+        </p>
+        <p class="signoff">
+          Mahal na mahal kita,<br />
+          [Pangalan Mo]
+        </p>
+      </article>
+    </section>
+
+    <footer>
+      Ginawa nang may pagmamahal ❤️
+    </footer>
+  </main>
+
+  <script>
+    // Naka-set sa December 25, 2026 (Philippine Standard Time)
+    const targetDate = new Date("2026-12-25T00:00:00+08:00").getTime();
+
+    function updateCounter() {
+      const now = new Date().getTime();
+      let diff = targetDate - now;
+      const titleEl = document.getElementById("counterTitle");
+
+      if (diff <= 0) {
+        titleEl.textContent = "Happy Anniversary! Magkasama na tayo sa loob ng:";
+        diff = Math.abs(diff);
+      } else {
+        titleEl.textContent = "Countdown papunta sa Anniversary natin (Dec 25, 2026):";
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // Open Letter Button
+    const openBtn = document.getElementById("openBtn");
+    const letterCard = document.getElementById("letterCard");
+
+    openBtn.addEventListener("click", () => {
+      const isHidden = letterCard.style.display !== "block";
+      letterCard.style.display = isHidden ? "block" : "none";
+      openBtn.textContent = isHidden ? "Isara ang Liham" : "Buksan ang Liham 💌";
+    });
+
+    // Floating Hearts
+    const heartsContainer = document.getElementById("hearts");
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.classList.add("heart");
+      heart.textContent = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 16 + 12) + "px";
+      heart.style.animationDuration = (Math.random() * 6 + 6) + "s";
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 12000);
+    }
+
+    setInterval(createHeart, 650);
+  </script>
+</body>
+</html>
